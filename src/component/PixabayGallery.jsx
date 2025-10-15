@@ -1,76 +1,107 @@
 import React, { useEffect, useState } from "react";
 import { fetchImages } from "../services/api";
+import "./PixabayGallery.css";
 
 const PixabayGallery = () => {
-  const [query, setQuery] = useState("nature, flowers, spring, garden, plants,  trees, forest,  landscape,  sunset, sunrise, sea, ocean, beach, mountains");
   const [images, setImages] = useState([]);
+  const [query, setQuery] = useState("nature");
+  const [page, setPage] = useState(1);
+  const [totalHits, setTotalHits] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [sortOrder, setSortOrder] = useState("desc"); // tri croissant/décroissant
 
-  const getImages = async () => {
+  const PER_PAGE = 20;
+
+  const loadImages = async () => {
     setLoading(true);
-    const result = await fetchImages(query, 20);
-    setImages(result);
+    const data = await fetchImages(query, page, PER_PAGE);
+    let fetchedImages = data.hits || [];
+
+    // tri selon le nombre de likes
+    fetchedImages.sort((a, b) =>
+      sortOrder === "asc" ? a.likes - b.likes : b.likes - a.likes
+    );
+
+    setImages(fetchedImages);
+    setTotalHits(data.totalHits || 0);
     setLoading(false);
   };
 
   useEffect(() => {
-    getImages();
-  }, []);
+    loadImages();
+    // eslint-disable-next-line
+  }, [page, sortOrder]);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    setPage(1);
+    loadImages();
+  };
+
+  const totalPages = Math.ceil(totalHits / PER_PAGE);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-10 to-indigo-20 py-10 px-4">
-      <div className="max-w-5xl mx-auto text-center mb-8">
-        <h1 className="text-4xl font-bold text-gray-80 mb-4">
-          🌸 Galerie Pixabay
-        </h1>
-
-        {/* Barre de recherche */}
-        <div className="flex justify-center gap-2">
+    <div className="gallery-container">
+      <header className="header">
+        <h1 className="title">🛍️ Galerie d’images Pixabay</h1>
+        <form className="search-bar" onSubmit={handleSearch}>
           <input
             type="text"
+            placeholder="Chercher une image..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Rechercher une image..."
-            className="w-24 sm:w-10 px-4 py-2 border border-gray-30 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-40"
           />
-          <button
-            onClick={getImages}
-            className="bg-indigo-50 hover:bg-indigo-60 text-white px-4 py-2 rounded-lg shadow-md transition duration-20"
-          >
-            Rechercher
-          </button>
-        </div>
-      </div>
+          <button type="submit">Rechercher</button>
+        </form>
 
-      {/* Chargement */}
-      {loading && (
-        <p className="text-center text-gray-60 animate-pulse">
-          Chargement des images...
-        </p>
+        {/* Menu déroulant de tri */}
+        <div className="sort-menu">
+          <label htmlFor="sortOrder">Trier par likes :</label>
+          <select
+            id="sortOrder"
+            value={sortOrder}
+            onChange={(e) => setSortOrder(e.target.value)}
+          >
+            <option value="desc">Décroissant 🔽</option>
+            <option value="asc">Croissant 🔼</option>
+          </select>
+        </div>
+      </header>
+
+      {loading ? (
+        <p className="loading">Chargement des images...</p>
+      ) : (
+        <div className="image-grid">
+          {images.map((img) => (
+            <div key={img.id} className="image-card">
+              <div className="image-wrapper">
+                <img src={img.webformatURL} alt={img.tags} />
+                <div className="image-info">
+                  ❤️ {img.likes.toLocaleString()} likes
+                </div>
+              </div>
+              <div className="image-title">{img.tags}</div>
+            </div>
+          ))}
+        </div>
       )}
 
-      {/* Galerie */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {!loading &&
-          images.map((img) => (
-            <a
-              key={img.id}
-              href={img.pageURL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1"
-            >
-              <img
-                src={img.webformatURL}
-                alt={img.tags}
-                className="w-full h-8 object-cover"
-              />
-              <div className="p-3">
-                <p className="text-sm text-gray-70 truncate">{img.tags}</p>
-                <p className="text-xs text-gray-50">by {img.user}</p>
-              </div>
-            </a>
-          ))}
+      <div className="pagination">
+        <button
+          onClick={() => setPage((p) => Math.max(1, p - 1))}
+          disabled={page === 1}
+        >
+          ◀ Précédent
+        </button>
+        <span>
+          Page {page} / {totalPages || 1}
+        </span>
+        <button
+          onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+          disabled={page === totalPages}
+        >
+          Suivant ▶
+        </button>
       </div>
     </div>
   );

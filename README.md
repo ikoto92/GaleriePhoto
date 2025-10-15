@@ -1,16 +1,46 @@
-# React + Vite
+nn Galerie Pixabay – React App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Une petite application React moderne permettant d’afficher, rechercher et paginer des images
+issues de l’API Pixabay. L’interface s’inspire des sites e-commerce avec un affichage clair,
+responsive et professionnel.
 
-Currently, two official plugins are available:
+ Fonctionnalités
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1 Recherche d’images via l’API Pixabay
+2 Affichage en grille type e-commerce (4 colonnes, responsive)
+3 Adaptée aux mobiles et tablettes
+4 Pagination dynamique (Précédent / Suivant)
+5 Chargement asynchrone avec indicateur d’attente
+6 Design propre et moderne avec CSS pur
 
-## React Compiler
+Technologies utilisées
+- React 
+- Vite (ou Create React App)
+- Pixabay API
+- CSS3
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Installation et lancement
+1. Cloner le projet : git clone https://github.com//.git
+2. Installer les dépendances : npm install
+3. Lancer le projet : npm run dev
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+L’application sera disponible à l’adresse : http://localhost:5173
+
+
+
+Clé API Pixabay
+Le projet utilise la clé API publique suivante : 52757870-dfd3e3aca62dc215b16088337
+
+Tu peux aussi générer la tienne ici : https://pixabay.com/api/docs/
+Améliorations possibles
+1 Ajout de filtres par catégorie (nature, animaux, technologie, etc.)
+2 Système de favoris localStorage
+3 Affichage d’un modal plein écran au clic sur une image
+4 Passage à TailwindCSS ou Styled Components
+5 Intégration d’un infinite scroll
+
+Auteur
+Développé par : comment un personne normal
+Rôle : Concepteur Développeur d’Applications
+Projet réalisé à but d’apprentissage et de démonstration.

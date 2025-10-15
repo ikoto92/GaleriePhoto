@@ -1,11 +1,9 @@
 import React from "react";
-import "./App.css";
-import PixabayGallery from "./component/PixabayGallery";
+import PixabayGallery from "./component/PixabayGallery.jsx";
 
 function App() {
   return (
-    <div style={{ padding: "20px" }}>
-      <h1> Galerie Pixabay – PHOTO</h1>
+    <div>
       <PixabayGallery />
     </div>
   );
