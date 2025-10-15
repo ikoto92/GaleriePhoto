@@ -40,7 +40,7 @@ Améliorations possibles
 4 Passage à TailwindCSS ou Styled Components
 5 Intégration d’un infinite scroll
 
-Auteur
+Auteur : Adrien AJEBE, André IKOTO
 Développé par : comment un personne normal
 Rôle : Concepteur Développeur d’Applications
 Projet réalisé à but d’apprentissage et de démonstration.
